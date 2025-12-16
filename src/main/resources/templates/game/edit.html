@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Dodaj gre</h1>
+<form th:action="@{/game/update}" th:object="${game}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+    <div>
+        <label for="category">Kategoria:</label>
+        <select id="category" th:field="*{category}">
+            <option value="" disabled selected>-- wybierz --</option>
+            <option th:each="c : ${categories}"
+                    th:value="${c.id}"
+                    th:text="${c.name}">
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label for="name">Nazwa:</label>
+        <input type="text" id="name" th:field="*{name}"/>
+    </div>
+
+    <div>
+        <label for="description">Opis:</label>
+        <textarea id="description" th:field="*{description}"></textarea>
+    </div>
+
+    <div>
+        <button type="submit">Zapisz</button>
+    </div>
+</form>
+
+</body>
+</html>

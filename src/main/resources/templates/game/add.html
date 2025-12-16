@@ -7,14 +7,38 @@
 <body>
 <h1>Dodaj gre</h1>
 <form th:action="@{/game/new}" th:object="${game}" method="post">
+
+    <div>
+        <label for="tags">Tagi:</label>
+        <select id="tags" th:field="*{tags}" multiple size="6">
+            <option th:each="t : ${appTags}"
+                    th:value="${t.id}"
+                    th:text="${t.name}">
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label for="category">Kategoria:</label>
+        <select id="category" th:field="*{category}">
+            <option value="" disabled selected>-- wybierz --</option>
+            <option th:each="c : ${categories}"
+                    th:value="${c.id}"
+                    th:text="${c.name}">
+            </option>
+        </select>
+    </div>
+
     <div>
         <label for="name">Nazwa:</label>
         <input type="text" id="name" th:field="*{name}"/>
     </div>
+
     <div>
         <label for="description">Opis:</label>
         <textarea id="description" th:field="*{description}"></textarea>
     </div>
+
     <div>
         <button type="submit">Zapisz</button>
     </div>

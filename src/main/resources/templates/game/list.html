@@ -17,6 +17,8 @@
         <tr>
             <th scope="col">ID</th>
             <th scope="col">Nazwa</th>
+            <th scope="col">Category</th>
+            <th scope="col">Tag</th>
             <th scope="col">Opis</th>
             <th scope="col">Data publikacji</th>
             <th>Akcje</th>
@@ -26,10 +28,19 @@
         <tr th:each="game : ${games}">
             <td th:text="${game.id}">ID</td>
             <td th:text="${game.name}">Nazwa</td>
+            <td th:text="${game?.category?.name}">Nazwa</td>
+            <td>
+                <ul class="list-unstyled">
+                    <li th:each="tag : ${game?.tags}" th:text="${tag?.name}">
+                    </li>
+                </ul>
+
+            </td>
             <td th:text="${game.description}">Opis</td>
             <td th:text="${game.published}">Data publikacji</td>
             <td>
-                <a class="ask-delete" th:href="@{/game/delete/{id}(id=${game.id})}" th:text="#{button.delete}"></a>
+                <a class="ask-delete btn btn-danger" th:href="@{/game/delete/{id}(id=${game.id})}" th:text="#{button.delete}"></a>
+                <a class="btn btn-primary" th:href="@{/game/edit/{id}(id=${game.id})}" th:text="#{button.edit}"></a>
             </td>
         </tr>
         </tbody>
